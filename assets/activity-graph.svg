@@ -37,51 +37,51 @@
   <text x="46" y="78" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="end">400</text>
 
   <!-- Series -->
-  <path d="M56 196.13 L81.33 207.86 L106.67 210.62 L132 206.48 L157.33 198.55 L182.67 199.24 L208 180.61 L233.33 212 L258.67 168.53 L284 196.13 L309.33 145.07 L334.67 147.83 L360 177.85 L385.33 189.92 L410.67 188.54 L436 189.23 L461.33 176.12 L486.67 151.28 L512 195.44 L537.33 179.23 L562.67 205.45 L588 205.45 L613.33 204.07 L638.67 106.78 L664 198.2 L689.33 198.2 L714.67 179.92 L740 210.97 L765.33 207.86 L790.67 212 L816 210.28 L816 212 L56 212 Z" fill="url(#fade)"/>
-  <path d="M56 196.13 L81.33 207.86 L106.67 210.62 L132 206.48 L157.33 198.55 L182.67 199.24 L208 180.61 L233.33 212 L258.67 168.53 L284 196.13 L309.33 145.07 L334.67 147.83 L360 177.85 L385.33 189.92 L410.67 188.54 L436 189.23 L461.33 176.12 L486.67 151.28 L512 195.44 L537.33 179.23 L562.67 205.45 L588 205.45 L613.33 204.07 L638.67 106.78 L664 198.2 L689.33 198.2 L714.67 179.92 L740 210.97 L765.33 207.86 L790.67 212 L816 210.28" stroke="#39d353" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-  <circle cx="56" cy="196.13" r="2.6" fill="#39d353"/>
-  <circle cx="81.33" cy="207.86" r="2.6" fill="#39d353"/>
-  <circle cx="106.67" cy="210.62" r="2.6" fill="#39d353"/>
-  <circle cx="132" cy="206.48" r="2.6" fill="#39d353"/>
-  <circle cx="157.33" cy="198.55" r="2.6" fill="#39d353"/>
-  <circle cx="182.67" cy="199.24" r="2.6" fill="#39d353"/>
-  <circle cx="208" cy="180.61" r="2.6" fill="#39d353"/>
-  <circle cx="233.33" cy="212" r="1.6" fill="#484f58"/>
-  <circle cx="258.67" cy="168.53" r="2.6" fill="#39d353"/>
-  <circle cx="284" cy="196.13" r="2.6" fill="#39d353"/>
-  <circle cx="309.33" cy="145.07" r="2.6" fill="#39d353"/>
-  <circle cx="334.67" cy="147.83" r="2.6" fill="#39d353"/>
-  <circle cx="360" cy="177.85" r="2.6" fill="#39d353"/>
-  <circle cx="385.33" cy="189.92" r="2.6" fill="#39d353"/>
-  <circle cx="410.67" cy="188.54" r="2.6" fill="#39d353"/>
-  <circle cx="436" cy="189.23" r="2.6" fill="#39d353"/>
-  <circle cx="461.33" cy="176.12" r="2.6" fill="#39d353"/>
-  <circle cx="486.67" cy="151.28" r="2.6" fill="#39d353"/>
-  <circle cx="512" cy="195.44" r="2.6" fill="#39d353"/>
-  <circle cx="537.33" cy="179.23" r="2.6" fill="#39d353"/>
+  <path d="M56 207.86 L81.33 210.62 L106.67 206.48 L132 198.55 L157.33 199.24 L182.67 180.61 L208 212 L233.33 168.53 L258.67 196.13 L284 145.07 L309.33 147.14 L334.67 177.85 L360 189.92 L385.33 188.54 L410.67 189.23 L436 175.09 L461.33 150.59 L486.67 194.41 L512 178.19 L537.33 205.45 L562.67 205.45 L588 204.07 L613.33 98.15 L638.67 196.48 L664 198.2 L689.33 179.23 L714.67 210.97 L740 207.86 L765.33 212 L790.67 209.59 L816 206.48 L816 212 L56 212 Z" fill="url(#fade)"/>
+  <path d="M56 207.86 L81.33 210.62 L106.67 206.48 L132 198.55 L157.33 199.24 L182.67 180.61 L208 212 L233.33 168.53 L258.67 196.13 L284 145.07 L309.33 147.14 L334.67 177.85 L360 189.92 L385.33 188.54 L410.67 189.23 L436 175.09 L461.33 150.59 L486.67 194.41 L512 178.19 L537.33 205.45 L562.67 205.45 L588 204.07 L613.33 98.15 L638.67 196.48 L664 198.2 L689.33 179.23 L714.67 210.97 L740 207.86 L765.33 212 L790.67 209.59 L816 206.48" stroke="#39d353" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  <circle cx="56" cy="207.86" r="2.6" fill="#39d353"/>
+  <circle cx="81.33" cy="210.62" r="2.6" fill="#39d353"/>
+  <circle cx="106.67" cy="206.48" r="2.6" fill="#39d353"/>
+  <circle cx="132" cy="198.55" r="2.6" fill="#39d353"/>
+  <circle cx="157.33" cy="199.24" r="2.6" fill="#39d353"/>
+  <circle cx="182.67" cy="180.61" r="2.6" fill="#39d353"/>
+  <circle cx="208" cy="212" r="1.6" fill="#484f58"/>
+  <circle cx="233.33" cy="168.53" r="2.6" fill="#39d353"/>
+  <circle cx="258.67" cy="196.13" r="2.6" fill="#39d353"/>
+  <circle cx="284" cy="145.07" r="2.6" fill="#39d353"/>
+  <circle cx="309.33" cy="147.14" r="2.6" fill="#39d353"/>
+  <circle cx="334.67" cy="177.85" r="2.6" fill="#39d353"/>
+  <circle cx="360" cy="189.92" r="2.6" fill="#39d353"/>
+  <circle cx="385.33" cy="188.54" r="2.6" fill="#39d353"/>
+  <circle cx="410.67" cy="189.23" r="2.6" fill="#39d353"/>
+  <circle cx="436" cy="175.09" r="2.6" fill="#39d353"/>
+  <circle cx="461.33" cy="150.59" r="2.6" fill="#39d353"/>
+  <circle cx="486.67" cy="194.41" r="2.6" fill="#39d353"/>
+  <circle cx="512" cy="178.19" r="2.6" fill="#39d353"/>
+  <circle cx="537.33" cy="205.45" r="2.6" fill="#39d353"/>
   <circle cx="562.67" cy="205.45" r="2.6" fill="#39d353"/>
-  <circle cx="588" cy="205.45" r="2.6" fill="#39d353"/>
-  <circle cx="613.33" cy="204.07" r="2.6" fill="#39d353"/>
-  <circle cx="638.67" cy="106.78" r="2.6" fill="#39d353"/>
+  <circle cx="588" cy="204.07" r="2.6" fill="#39d353"/>
+  <circle cx="613.33" cy="98.15" r="2.6" fill="#39d353"/>
+  <circle cx="638.67" cy="196.48" r="2.6" fill="#39d353"/>
   <circle cx="664" cy="198.2" r="2.6" fill="#39d353"/>
-  <circle cx="689.33" cy="198.2" r="2.6" fill="#39d353"/>
-  <circle cx="714.67" cy="179.92" r="2.6" fill="#39d353"/>
-  <circle cx="740" cy="210.97" r="2.6" fill="#39d353"/>
-  <circle cx="765.33" cy="207.86" r="2.6" fill="#39d353"/>
-  <circle cx="790.67" cy="212" r="1.6" fill="#484f58"/>
-  <circle cx="816" cy="210.28" r="2.6" fill="#39d353"/>
+  <circle cx="689.33" cy="179.23" r="2.6" fill="#39d353"/>
+  <circle cx="714.67" cy="210.97" r="2.6" fill="#39d353"/>
+  <circle cx="740" cy="207.86" r="2.6" fill="#39d353"/>
+  <circle cx="765.33" cy="212" r="1.6" fill="#484f58"/>
+  <circle cx="790.67" cy="209.59" r="2.6" fill="#39d353"/>
+  <circle cx="816" cy="206.48" r="2.6" fill="#39d353"/>
 
   <!-- Axis labels -->
-  <text x="56" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="start">Nov 7</text>
-  <text x="208" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 13</text>
-  <text x="360" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 19</text>
-  <text x="512" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 25</text>
-  <text x="664" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Dec 1</text>
-  <text x="816" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="end">Dec 7</text>
+  <text x="56" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="start">Nov 8</text>
+  <text x="208" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 14</text>
+  <text x="360" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 20</text>
+  <text x="512" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Nov 26</text>
+  <text x="664" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="middle">Dec 2</text>
+  <text x="816" y="232" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="10" text-anchor="end">Dec 8</text>
 
   <!-- Footer -->
   <text x="22" y="254" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="12" xml:space="preserve">
-    <tspan fill="#e6edf3" font-weight="bold">2076</tspan><tspan fill="#484f58"> contributions</tspan><tspan fill="#484f58">  //  peak 305/day</tspan>
+    <tspan fill="#e6edf3" font-weight="bold">2093</tspan><tspan fill="#484f58"> contributions</tspan><tspan fill="#484f58">  //  peak 330/day</tspan>
   </text>
-  <text x="820" y="254" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11" text-anchor="end">updated 2026-12-07</text>
+  <text x="820" y="254" fill="#484f58" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="11" text-anchor="end">updated 2026-12-08</text>
 </svg>
