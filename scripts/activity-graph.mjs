@@ -21,7 +21,7 @@ const C = {
   accent: '#39d353',
   text: '#e6edf3',
   muted: '#8b949e',
-  dim: '#484f58',
+  dim: '#95a3b3',
 };
 const MONO = "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Courier New', monospace";
 
@@ -44,6 +44,9 @@ const query = `
 
 const to = new Date();
 const from = new Date(to.getTime() - (DAYS - 1) * 86400000);
+from.setUTCHours(0, 0, 0, 0);
+const firstDate = from.toISOString().slice(0, 10);
+const today = to.toISOString().slice(0, 10);
 
 const res = await fetch('https://api.github.com/graphql', {
   method: 'POST',
@@ -71,7 +74,7 @@ if (body.errors) {
 
 const days = body.data.user.contributionsCollection.contributionCalendar.weeks
   .flatMap((w) => w.contributionDays)
-  .filter((d) => d.date >= from.toISOString().slice(0, 10))
+  .filter((d) => d.date >= firstDate && d.date <= today)
   .sort((a, b) => a.date.localeCompare(b.date))
   .slice(-DAYS);
 
@@ -84,32 +87,36 @@ if (days.length === 0) {
 const W = 842;
 const H = 270;
 const PLOT = { x: 56, y: 74, w: W - 56 - 26, h: 138 };
-const peak = Math.max(...days.map((d) => d.contributionCount), 1);
+const peak = Math.max(...days.map((d) => d.contributionCount));
+const activeDays = days.filter((d) => d.contributionCount > 0).length;
 const ceiling = niceCeiling(peak);
 const total = days.reduce((sum, d) => sum + d.contributionCount, 0);
 
-const px = (i) => PLOT.x + (i * PLOT.w) / (days.length - 1);
+const contributionLabel = total === 1 ? 'contribution' : 'contributions';
+const dayLabel = days.length === 1 ? 'day' : 'days';
+
+const px = (i) => PLOT.x + (days.length === 1 ? PLOT.w / 2 : (i * PLOT.w) / (days.length - 1));
 const py = (v) => PLOT.y + PLOT.h - (v / ceiling) * PLOT.h;
 const pts = days.map((d, i) => [px(i), py(d.contributionCount)]);
 
 const line = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${round(x)} ${round(y)}`).join(' ');
-const area = `${line} L${round(PLOT.x + PLOT.w)} ${PLOT.y + PLOT.h} L${PLOT.x} ${PLOT.y + PLOT.h} Z`;
+const area = days.length === 1 ? '' : `${line} L${round(PLOT.x + PLOT.w)} ${PLOT.y + PLOT.h} L${PLOT.x} ${PLOT.y + PLOT.h} Z`;
 
 const yTicks = [0, 0.5, 1].map((f) => Math.round(ceiling * f));
 const gridLines = yTicks
   .map((v) => {
     const y = round(py(v));
     return `  <line x1="${PLOT.x}" y1="${y}" x2="${PLOT.x + PLOT.w}" y2="${y}" stroke="${C.grid}" stroke-width="1"/>
-  <text x="${PLOT.x - 10}" y="${y + 4}" fill="${C.dim}" font-family="${MONO}" font-size="10" text-anchor="end">${v}</text>`;
+  <text x="${PLOT.x - 10}" y="${y + 4}" fill="${C.dim}" font-family="${MONO}" font-size="12" text-anchor="end">${v}</text>`;
   })
   .join('\n');
 
 const xLabels = days
   .map((d, i) => ({ d, i }))
-  .filter(({ i }) => i % 6 === 0 || i === days.length - 1)
+  .filter(({ i }) => i === 0 || i === days.length - 1 || (i % 6 === 0 && days.length - 1 - i >= 3))
   .map(({ d, i }) => {
-    const anchor = i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle';
-    return `  <text x="${round(px(i))}" y="${PLOT.y + PLOT.h + 20}" fill="${C.dim}" font-family="${MONO}" font-size="10" text-anchor="${anchor}">${label(d.date)}</text>`;
+    const anchor = days.length === 1 ? 'middle' : i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle';
+    return `  <text x="${round(px(i))}" y="${PLOT.y + PLOT.h + 20}" fill="${C.dim}" font-family="${MONO}" font-size="12" text-anchor="${anchor}">${label(d.date)}</text>`;
   })
   .join('\n');
 
@@ -120,7 +127,9 @@ const dots = pts
   })
   .join('\n');
 
-const svg = `<svg viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg">
+const svg = `<svg viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title graph-description">
+  <title id="graph-title">GitHub contributions over ${days.length} ${dayLabel}</title>
+  <desc id="graph-description">${total} ${contributionLabel} across ${activeDays} active ${activeDays === 1 ? 'day' : 'days'}. Daily peak of ${peak}.</desc>
 
   <defs>
     <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
@@ -147,14 +156,14 @@ const svg = `<svg viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2
 
   <!-- Command line -->
   <text x="22" y="60" font-family="${MONO}" font-size="13" xml:space="preserve">
-    <tspan fill="${C.accent}" font-weight="bold">$</tspan><tspan fill="${C.text}"> git log --since=${DAYS}.days --oneline | wc -l</tspan>
+    <tspan fill="${C.accent}" font-weight="bold">GitHub contributions</tspan><tspan fill="${C.text}">  /  ${activeDays} of ${days.length} ${dayLabel} active</tspan>
   </text>
 
   <!-- Grid -->
 ${gridLines}
 
   <!-- Series -->
-  <path d="${area}" fill="url(#fade)"/>
+  ${area ? `<path d="${area}" fill="url(#fade)"/>` : ''}
   <path d="${line}" stroke="${C.accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
 ${dots}
 
@@ -163,15 +172,15 @@ ${xLabels}
 
   <!-- Footer -->
   <text x="22" y="${H - 16}" font-family="${MONO}" font-size="12" xml:space="preserve">
-    <tspan fill="${C.text}" font-weight="bold">${total}</tspan><tspan fill="${C.dim}"> contributions</tspan><tspan fill="${C.dim}">  //  peak ${peak}/day</tspan>
+    <tspan fill="${C.text}" font-weight="bold">${total}</tspan><tspan fill="${C.dim}"> ${contributionLabel}</tspan><tspan fill="${C.dim}">  //  peak ${peak}/day</tspan>
   </text>
-  <text x="${W - 22}" y="${H - 16}" fill="${C.dim}" font-family="${MONO}" font-size="11" text-anchor="end">updated ${to.toISOString().slice(0, 10)}</text>
+  <text x="${W - 22}" y="${H - 16}" fill="${C.dim}" font-family="${MONO}" font-size="11" text-anchor="end">updated ${today}</text>
 </svg>
 `;
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, svg);
-console.log(`wrote ${OUT} (${days.length} days, ${total} contributions, peak ${peak})`);
+console.log(`wrote ${OUT} (${days.length} ${dayLabel}, ${total} ${contributionLabel}, peak ${peak})`);
 
 function niceCeiling(n) {
   if (n <= 5) return 5;
